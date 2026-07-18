@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="สื่อการเรียนการสอน เรื่องอัลกอริทึมและ Flowchart พร้อมเครื่องมือลากสร้างผังงานเอง" />
+  <title>เรียนรู้ อัลกอริทึม &amp; Flowchart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A2%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- ===== Header / Navbar ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-icon">🔷</span>
+        <span class="brand-text">Algo<span class="accent">&amp;</span>Flow</span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#home" data-nav="home" class="active">หน้าแรก</a>
+        <a href="#symbols" data-nav="symbols">สัญลักษณ์</a>
+        <a href="#examples" data-nav="examples">ตัวอย่าง</a>
+        <a href="#builder" data-nav="builder">สร้างเอง</a>
+        <a href="#quiz" data-nav="quiz">แบบทดสอบ</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="เมนู">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow">สื่อการเรียนการสอน · วิทยาการคำนวณ</p>
+            <h1>เรียนรู้ <span class="hl">อัลกอริทึม</span><br />และ <span class="hl2">Flowchart</span></h1>
+            <p class="lead">เข้าใจการคิดอย่างเป็นขั้นตอน รู้จักสัญลักษณ์ผังงาน ดูตัวอย่างจากสถานการณ์จริง และลองลากสร้าง Flowchart ด้วยตัวเอง</p>
+            <div class="hero-btns">
+              <a href="#symbols" data-nav="symbols" class="btn btn-primary">เริ่มเรียนรู้สัญลักษณ์ →</a>
+              <a href="#builder" data-nav="builder" class="btn btn-ghost">ลองสร้าง Flowchart</a>
+            </div>
+          </div>
+          <div class="hero-art">
+            <svg viewBox="0 0 260 320" class="hero-flow" aria-hidden="true">
+              <defs>
+                <marker id="hArrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+                  <path d="M0,0 L7,3 L0,6 Z" fill="#64748b" />
+                </marker>
+              </defs>
+              <line x1="130" y1="52" x2="130" y2="78" stroke="#64748b" stroke-width="2" marker-end="url(#hArrow)"/>
+              <line x1="130" y1="128" x2="130" y2="154" stroke="#64748b" stroke-width="2" marker-end="url(#hArrow)"/>
+              <line x1="130" y1="214" x2="130" y2="240" stroke="#64748b" stroke-width="2" marker-end="url(#hArrow)"/>
+              <rect x="70" y="20" width="120" height="34" rx="17" fill="#22c55e"/>
+              <text x="130" y="42" class="ha-t">เริ่มต้น</text>
+              <rect x="60" y="80" width="140" height="46" rx="6" fill="#3b82f6"/>
+              <text x="130" y="108" class="ha-t">รับข้อมูล</text>
+              <polygon points="130,150 200,184 130,218 60,184" fill="#f59e0b"/>
+              <text x="130" y="189" class="ha-t">ตัดสินใจ?</text>
+              <rect x="70" y="242" width="120" height="34" rx="17" fill="#ef4444"/>
+              <text x="130" y="264" class="ha-t">สิ้นสุด</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="feature-grid">
+          <a href="#symbols" data-nav="symbols" class="feature-card">
+            <div class="fc-icon">🔣</div>
+            <h3>สัญลักษณ์ Flowchart</h3>
+            <p>รู้จักความหมายของสัญลักษณ์แต่ละแบบ ว่าใช้ตอนไหน อย่างไร</p>
+          </a>
+          <a href="#examples" data-nav="examples" class="feature-card">
+            <div class="fc-icon">📋</div>
+            <h3>ตัวอย่างสถานการณ์</h3>
+            <p>ดู Flowchart จากชีวิตจริงและโจทย์โปรแกรม ทีละขั้นตอน</p>
+          </a>
+          <a href="#builder" data-nav="builder" class="feature-card">
+            <div class="fc-icon">🖱️</div>
+            <h3>ลากสร้างเอง</h3>
+            <p>ลากสัญลักษณ์มาวาง เชื่อมลูกศร พิมพ์ข้อความ สร้างผังงานของคุณเอง</p>
+          </a>
+          <a href="#quiz" data-nav="quiz" class="feature-card">
+            <div class="fc-icon">✅</div>
+            <h3>แบบทดสอบ</h3>
+            <p>ทดสอบความเข้าใจเรื่องสัญลักษณ์และการอ่านผังงาน</p>
+          </a>
+        </div>
+
+        <div class="concept-block">
+          <h2>อัลกอริทึม (Algorithm) คืออะไร?</h2>
+          <p><strong>อัลกอริทึม</strong> คือ ลำดับขั้นตอนในการแก้ปัญหาหรือทำงานอย่างใดอย่างหนึ่งให้สำเร็จ โดยเขียนเป็นขั้นตอนที่ชัดเจน ทำตามได้ และมีจุดเริ่มต้นกับจุดสิ้นสุด เปรียบเหมือน "สูตรอาหาร" ที่บอกว่าต้องทำอะไรก่อน-หลัง</p>
+          <div class="algo-methods">
+            <div class="am-card">
+              <span class="am-num">1</span>
+              <h4>ภาษาธรรมชาติ</h4>
+              <p>อธิบายเป็นข้อความภาษาคนทั่วไป เช่น "ตื่นนอน → แปรงฟัน → อาบน้ำ"</p>
+            </div>
+            <div class="am-card">
+              <span class="am-num">2</span>
+              <h4>รหัสลำลอง (Pseudocode)</h4>
+              <p>เขียนคล้ายโปรแกรม แต่อ่านง่าย ไม่ยึดติดภาษาโปรแกรมใด</p>
+            </div>
+            <div class="am-card am-card-hl">
+              <span class="am-num">3</span>
+              <h4>ผังงาน (Flowchart)</h4>
+              <p>ใช้สัญลักษณ์รูปภาพแทนขั้นตอน มองเห็นภาพรวมและทิศทางได้ชัดเจน</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SYMBOLS ============ -->
+    <section class="page" id="symbols">
+      <div class="container">
+        <div class="page-head">
+          <h2>สัญลักษณ์ Flowchart</h2>
+          <p>ผังงาน (Flowchart) ใช้สัญลักษณ์มาตรฐานแทนการทำงานแต่ละแบบ ต่อไปนี้คือสัญลักษณ์ที่ใช้บ่อยที่สุด</p>
+        </div>
+        <div class="symbol-grid" id="symbolGrid"><!-- filled by JS --></div>
+
+        <div class="tip-box">
+          <h3>💡 หลักการเขียนผังงานที่ดี</h3>
+          <ul>
+            <li>เริ่มต้นด้วยสัญลักษณ์ <b>เริ่มต้น (Start)</b> และจบด้วย <b>สิ้นสุด (End)</b> เสมอ</li>
+            <li>ทิศทางการทำงานไหลจาก <b>บนลงล่าง</b> และ <b>ซ้ายไปขวา</b></li>
+            <li>ทุกสัญลักษณ์เชื่อมด้วย <b>เส้นลูกศร</b> บอกทิศทางชัดเจน</li>
+            <li>สัญลักษณ์ <b>การตัดสินใจ</b> ต้องมีทางออกอย่างน้อย 2 ทาง (ใช่ / ไม่ใช่)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAMPLES ============ -->
+    <section class="page" id="examples">
+      <div class="container">
+        <div class="page-head">
+          <h2>ตัวอย่าง Flowchart</h2>
+          <p>ดูตัวอย่างผังงานจากสถานการณ์ในชีวิตประจำวันและโจทย์โปรแกรม เลือกหัวข้อด้านล่าง</p>
+        </div>
+        <div class="example-tabs" id="exampleTabs"><!-- filled by JS --></div>
+        <div class="example-view" id="exampleView"><!-- filled by JS --></div>
+      </div>
+    </section>
+
+    <!-- ============ BUILDER ============ -->
+    <section class="page" id="builder">
+      <div class="container-fluid">
+        <div class="page-head">
+          <h2>สร้าง Flowchart ของคุณเอง</h2>
+          <p>ลากสัญลักษณ์จากแถบด้านซ้ายมาวางในพื้นที่ทำงาน · ดับเบิลคลิกเพื่อแก้ข้อความ · กด "เชื่อมลูกศร" แล้วคลิกสองกล่องเพื่อโยงเส้น</p>
+        </div>
+
+        <div class="builder">
+          <aside class="palette" id="palette">
+            <h4>สัญลักษณ์</h4>
+            <p class="palette-hint">ลากมาวางในพื้นที่ →</p>
+            <div class="palette-items" id="paletteItems"><!-- filled by JS --></div>
+          </aside>
+
+          <div class="workspace">
+            <div class="toolbar">
+              <button class="tool-btn" id="btnConnect">🔗 เชื่อมลูกศร</button>
+              <button class="tool-btn" id="btnDelete">🗑️ ลบที่เลือก</button>
+              <button class="tool-btn" id="btnClear">🧹 ล้างทั้งหมด</button>
+              <span class="tool-sep"></span>
+              <button class="tool-btn" id="btnSave">💾 บันทึก</button>
+              <button class="tool-btn" id="btnLoad">📂 เปิดที่บันทึก</button>
+              <button class="tool-btn" id="btnExport">🖼️ ดาวน์โหลดรูป</button>
+              <span class="tool-status" id="toolStatus"></span>
+            </div>
+            <div class="canvas-wrap">
+              <div class="canvas" id="canvas">
+                <svg class="edges" id="edges">
+                  <defs>
+                    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+                      <path d="M0,0 L9,4 L0,8 Z" fill="#475569" />
+                    </marker>
+                  </defs>
+                </svg>
+                <div class="canvas-empty" id="canvasEmpty">
+                  <div>👆 ลากสัญลักษณ์จากด้านซ้ายมาวางที่นี่เพื่อเริ่มสร้าง Flowchart</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="page" id="quiz">
+      <div class="container">
+        <div class="page-head">
+          <h2>แบบทดสอบความเข้าใจ</h2>
+          <p>ลองตอบคำถามเพื่อทบทวนความรู้เรื่องสัญลักษณ์และการอ่านผังงาน</p>
+        </div>
+        <div class="quiz-wrap" id="quizWrap"><!-- filled by JS --></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>สื่อการเรียนการสอน เรื่องอัลกอริทึมและ Flowchart · สร้างเพื่อการศึกษา</p>
+    </div>
+  </footer>
+
+  <div class="edit-modal" id="editModal" hidden>
+    <div class="edit-box">
+      <label>ข้อความในสัญลักษณ์</label>
+      <textarea id="editText" rows="3"></textarea>
+      <div class="edit-actions">
+        <button class="btn btn-ghost" id="editCancel">ยกเลิก</button>
+        <button class="btn btn-primary" id="editOk">ตกลง</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>
