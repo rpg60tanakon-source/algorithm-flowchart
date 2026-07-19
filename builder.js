@@ -23,9 +23,10 @@ const B = {
   dragNode: null,          // {id, dx, dy}
   dragNew: null,           // {type, text, ghost}
   editTarget: null,        // {kind, id}
+  popupEdge: null,         // edge id ที่กำลังใส่ป้าย
 };
 
-let CANVAS, EDGES, EMPTY, STATUS;
+let CANVAS, EDGES, EMPTY, STATUS, POPUP;
 
 function initBuilder() {
   CANVAS = document.getElementById('canvas');
@@ -34,6 +35,7 @@ function initBuilder() {
   STATUS = document.getElementById('toolStatus');
 
   buildPalette();
+  buildEdgePopup();
 
   document.getElementById('btnConnect').addEventListener('click', toggleConnect);
   document.getElementById('btnDelete').addEventListener('click', deleteSelected);
@@ -43,7 +45,12 @@ function initBuilder() {
   document.getElementById('btnExport').addEventListener('click', exportPNG);
 
   CANVAS.addEventListener('pointerdown', e => {
-    if (e.target === CANVAS || e.target === EMPTY || e.target === EDGES) select(null);
+    if (e.target === CANVAS || e.target === EMPTY || e.target === EDGES) { select(null); closeEdgePopup(); }
+  });
+
+  // ปิด popup เมื่อคลิกที่อื่น
+  document.addEventListener('pointerdown', e => {
+    if (B.popupEdge && !POPUP.contains(e.target) && !e.target.classList.contains('edge-chip')) closeEdgePopup();
   });
 
   // edit modal
@@ -193,8 +200,15 @@ function clearConnectHighlight() {
 }
 function addEdge(from, to) {
   if (B.edges.some(e => e.from === from && e.to === to)) return;
-  B.edges.push({ id: 'e' + (B.seq++), from, to, label: '' });
+  const id = 'e' + (B.seq++);
+  B.edges.push({ id, from, to, label: '' });
   redrawEdges();
+  // ถ้าเส้นออกจากกล่องตัดสินใจ → เด้งให้ใส่ป้าย ใช่/ไม่ใช่ ทันที
+  const src = B.nodes.get(from);
+  if (src && src.type === 'decision') {
+    const chip = CANVAS.querySelector(`.edge-chip[data-id="${id}"]`);
+    if (chip) { const r = chip.getBoundingClientRect(); openEdgePopup(id, r.left + r.width / 2, r.bottom); }
+  }
 }
 
 /* ---------- Edges drawing ---------- */
@@ -209,31 +223,97 @@ function borderPt(r, tx, ty) {
   return { x: r.cx + dx * scale, y: r.cy + dy * scale };
 }
 function redrawEdges() {
-  // clear everything except <defs>
-  [...EDGES.querySelectorAll('.edge-line, .edge-hit, .edge-label, .edge-label-bg')].forEach(n => n.remove());
+  // clear ทั้งเส้นและป้าย (เก็บ <defs> ไว้)
+  [...EDGES.querySelectorAll('.edge-line, .edge-hit')].forEach(n => n.remove());
+  [...CANVAS.querySelectorAll('.edge-chip')].forEach(n => n.remove());
   B.edges.forEach(edge => {
     const a = B.nodes.get(edge.from), b = B.nodes.get(edge.to);
     if (!a || !b) return;
     const ra = nodeRect(edge.from), rb = nodeRect(edge.to);
     const p1 = borderPt(ra, rb.cx, rb.cy), p2 = borderPt(rb, ra.cx, ra.cy);
+    const selected = B.selected && B.selected.kind === 'edge' && B.selected.id === edge.id;
     const line = svgEl('path', { d: `M${p1.x},${p1.y} L${p2.x},${p2.y}`, class: 'edge-line',
-      stroke: B.selected && B.selected.kind === 'edge' && B.selected.id === edge.id ? '#1e293b' : '#475569',
-      'stroke-width': 2, fill: 'none', 'marker-end': 'url(#arrow)' });
-    // invisible wide hit area
+      stroke: selected ? '#1e293b' : '#475569', 'stroke-width': selected ? 3 : 2, fill: 'none', 'marker-end': 'url(#arrow)' });
     const hit = svgEl('path', { d: `M${p1.x},${p1.y} L${p2.x},${p2.y}`, class: 'edge-hit',
-      stroke: 'transparent', 'stroke-width': 14, fill: 'none' });
+      stroke: 'transparent', 'stroke-width': 16, fill: 'none' });
     hit.style.pointerEvents = 'stroke'; hit.style.cursor = 'pointer';
     hit.addEventListener('pointerdown', ev => { ev.stopPropagation(); select({ kind: 'edge', id: edge.id }); });
-    hit.addEventListener('dblclick', ev => { ev.stopPropagation(); openEdit('edge', edge.id); });
     EDGES.appendChild(line); EDGES.appendChild(hit);
-    if (edge.label) {
-      const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
-      const bg = svgEl('rect', { x: mx - (edge.label.length * 8 + 8) / 2, y: my - 11, width: edge.label.length * 8 + 8, height: 20, rx: 5, fill: '#fff', class: 'edge-label-bg' });
-      const tx = svgEl('text', { x: mx, y: my + 4, class: 'edge-label', 'text-anchor': 'middle', fill: '#475569', 'font-size': 13, 'font-weight': 600 });
-      tx.textContent = edge.label;
-      EDGES.appendChild(bg); EDGES.appendChild(tx);
-    }
+
+    // ป้ายกำกับ (คลิกได้) ตรงกลางเส้น
+    const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+    const chip = document.createElement('div');
+    chip.className = 'edge-chip ' + (edge.label ? 'has-label' : 'empty');
+    chip.dataset.id = edge.id;
+    chip.textContent = edge.label || '＋';
+    chip.title = edge.label ? 'คลิกเพื่อแก้ป้าย' : 'คลิกเพื่อใส่ป้าย ใช่/ไม่ใช่';
+    chip.style.left = mx + 'px';
+    chip.style.top = my + 'px';
+    chip.addEventListener('pointerdown', ev => ev.stopPropagation());
+    chip.addEventListener('click', ev => {
+      ev.stopPropagation();
+      select({ kind: 'edge', id: edge.id });
+      openEdgePopup(edge.id, ev.clientX, ev.clientY);
+    });
+    CANVAS.appendChild(chip);
   });
+}
+
+/* ---------- Edge label popup ---------- */
+function buildEdgePopup() {
+  POPUP = document.createElement('div');
+  POPUP.className = 'edge-label-popup';
+  POPUP.hidden = true;
+  POPUP.innerHTML = `
+    <div class="elp-title">ป้ายกำกับบนเส้น</div>
+    <div class="elp-quick">
+      <button data-v="ใช่">ใช่</button>
+      <button data-v="ไม่ใช่">ไม่ใช่</button>
+      <button data-v="จริง">จริง</button>
+      <button data-v="เท็จ">เท็จ</button>
+    </div>
+    <div class="elp-row">
+      <input type="text" class="elp-input" placeholder="พิมพ์ข้อความเอง..." />
+      <button class="elp-ok">ตกลง</button>
+    </div>
+    <div class="elp-row">
+      <button class="elp-clear">ล้างป้าย</button>
+      <button class="elp-del">ลบเส้นนี้</button>
+    </div>`;
+  document.body.appendChild(POPUP);
+  POPUP.querySelectorAll('.elp-quick button').forEach(b =>
+    b.addEventListener('click', () => setEdgeLabel(b.dataset.v)));
+  const input = POPUP.querySelector('.elp-input');
+  POPUP.querySelector('.elp-ok').addEventListener('click', () => setEdgeLabel(input.value.trim()));
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') setEdgeLabel(input.value.trim()); });
+  POPUP.querySelector('.elp-clear').addEventListener('click', () => setEdgeLabel(''));
+  POPUP.querySelector('.elp-del').addEventListener('click', () => {
+    B.edges = B.edges.filter(e => e.id !== B.popupEdge);
+    closeEdgePopup(); B.selected = null; redrawEdges();
+  });
+  POPUP.addEventListener('pointerdown', e => e.stopPropagation());
+}
+function openEdgePopup(edgeId, x, y) {
+  B.popupEdge = edgeId;
+  const edge = B.edges.find(e => e.id === edgeId);
+  const input = POPUP.querySelector('.elp-input');
+  input.value = edge ? edge.label : '';
+  POPUP.hidden = false;
+  // จัดตำแหน่งไม่ให้ล้นจอ
+  const pw = 230, ph = POPUP.offsetHeight || 150;
+  let left = x - pw / 2, top = y + 12;
+  left = Math.max(8, Math.min(left, window.innerWidth - pw - 8));
+  if (top + ph > window.innerHeight - 8) top = y - ph - 12;
+  POPUP.style.left = left + 'px';
+  POPUP.style.top = Math.max(8, top) + 'px';
+  input.focus();
+}
+function closeEdgePopup() { POPUP.hidden = true; B.popupEdge = null; }
+function setEdgeLabel(val) {
+  const edge = B.edges.find(e => e.id === B.popupEdge);
+  if (edge) edge.label = val;
+  closeEdgePopup();
+  redrawEdges();
 }
 function svgEl(tag, attrs) {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);

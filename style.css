@@ -220,6 +220,44 @@ a { color: var(--primary); text-decoration: none; }
 
 .drag-ghost { position: fixed; z-index: 999; pointer-events: none; opacity: 0.85; transform: translate(-50%, -50%); }
 
+/* edge label chip (คลิกได้ ลอยกลางเส้น) */
+.edge-chip {
+  position: absolute; transform: translate(-50%, -50%); z-index: 5;
+  font-family: 'Kanit', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; user-select: none; white-space: nowrap; line-height: 1;
+}
+.edge-chip.has-label {
+  background: #fff; color: #334155; border: 1.5px solid #94a3b8;
+  padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 6px rgba(15,23,42,.15);
+}
+.edge-chip.empty {
+  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: #94a3b8; border: 1.5px dashed #cbd5e1; font-size: 15px; opacity: .8;
+}
+.edge-chip.empty:hover { color: var(--primary); border-color: var(--primary); opacity: 1; }
+.edge-chip.has-label:hover { border-color: var(--primary); color: var(--primary); }
+
+/* popup ใส่ป้ายเส้น */
+.edge-label-popup {
+  position: fixed; z-index: 300; background: #fff; border: 1px solid var(--border);
+  border-radius: 12px; box-shadow: var(--shadow-lg); padding: 12px; width: 230px;
+}
+.edge-label-popup[hidden] { display: none; }
+.elp-title { font-family: 'Kanit'; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+.elp-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.elp-quick button {
+  padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg);
+  cursor: pointer; font-family: 'Kanit'; font-size: 14px; font-weight: 500; transition: .15s;
+}
+.elp-quick button:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.elp-row { display: flex; gap: 6px; margin-top: 6px; }
+.elp-input { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-family: 'Sarabun'; font-size: 14px; }
+.elp-ok { padding: 7px 12px; border: none; border-radius: 8px; background: var(--primary); color: #fff; cursor: pointer; font-family: 'Kanit'; font-weight: 500; }
+.elp-clear, .elp-del { flex: 1; padding: 7px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); cursor: pointer; font-family: 'Sarabun'; font-size: 13px; }
+.elp-del { color: #dc2626; border-color: #fecaca; }
+.elp-del:hover { background: #fee2e2; }
+.elp-clear:hover { background: #e2e8f0; }
+
 /* ===================== Quiz ===================== */
 .quiz-wrap { max-width: 760px; margin: 0 auto; }
 .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 18px; box-shadow: var(--shadow); }
